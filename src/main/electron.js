@@ -755,6 +755,12 @@ function createWindow (opt = {})
 	let mainWindow = new BrowserWindow(options)
 	windowsRegistry.push(mainWindow)
 
+	mainWindow.on('page-title-updated', (event, title) =>
+	{
+		event.preventDefault();
+		mainWindow.setTitle(title + ' [PHD build]');
+	});
+
 	if (lastWinSize.maximized)
 	{
 		mainWindow.maximize()
